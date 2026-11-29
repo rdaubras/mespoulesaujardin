@@ -1,29 +1,22 @@
----
-date: 2026-11-29
-type: reel
-theme: cendres de poêle à bois & poules
-tags: [reel, video, astuce, hiver, bain-de-poussiere]
----
-
 # Reel : « Ne jette plus les cendres de ton poêle à bois si tu as des poules ! »
 
-Format : vertical 1080×1920, 30 i/s, 24 s, H.264 + AAC. Fichier : `reel-cendres-poules.mp4`.
+Format : vertical 1080×1920, 30 i/s, 24 s, H.264 + AAC, avec voix off (-14 LUFS). Fichier : `reel-cendres-poules.mp4`.
 Couleurs et police (Nunito) tirées de la charte (`docs/IRIS-design-system.md`).
 
-## Déroulé
+## Déroulé (calé sur la voix off)
 
-| Temps | Plan | Texte à l'écran |
-|---|---|---|
-| 0:00–0:01 | Nuage de cendres versé (flash-forward) | Ne jette PLUS les cendres de ton poêle 🔥 |
-| 0:01–0:04 | Pelle dans le poêle | …si tu as des poules ! 🐔 |
-| 0:04–0:07 | Cendres dans le seau | ① Récupère les cendres bien FROIDES (attends 48 h : zéro braise !) |
-| 0:07–0:11 | Gros plan cendres | ⚠️ Bois NON traité uniquement (pas de charbon, ni allume-feu, ni bois peint ou vernis) |
-| 0:11–0:14 | Vers le poulailler, poule en fond | ② Direction le poulailler |
-| 0:14–0:18 | On verse sur la terre | ③ Verse-les dans leur bain de poussière (mélange avec de la terre ou du sable) |
-| 0:18–0:21 | Les poules | Elles s'y roulent = adieu poux rouges & parasites ✨ |
-| 0:21–0:24 | Fond flouté | ✅ Gratuit ✅ Écolo ✅ Parfait en hiver · 📌 Enregistre l'astuce & envoie-la à un ami qui a des poules ! |
+| Temps | Plan | Voix off | Texte à l'écran |
+|---|---|---|---|
+| 0:00–0:01 | Nuage de cendres (flash-forward) | « Stop ! Ne jette plus les cendres de ton poêle… » | Ne jette PLUS les cendres de ton poêle 🔥 |
+| 0:01–0:04 | Pelle dans le poêle | « …si tu as des poules ! » | …si tu as des poules ! 🐔 (apparaît sur la phrase) |
+| 0:04–0:07 | Cendres dans le seau | « Récupère-les bien froides : attends au moins 48 heures. » | ① Récupère les cendres bien FROIDES |
+| 0:07–0:11 | Gros plan cendres | « Seulement du bois non traité. Pas de charbon, ni de bois peint. » | ⚠️ Bois NON traité uniquement |
+| 0:11–0:13 | Vers le poulailler | « Ensuite, direction le poulailler. » | ② Direction le poulailler |
+| 0:13–0:16 | On verse | « Verse-les dans leur coin de bain de poussière, avec un peu de terre. » | ③ Verse-les dans leur bain de poussière |
+| 0:16–0:19 | Les poules | « Elles vont s'y rouler, et ça les aide contre les poux rouges. » | Elles s'y roulent = stop aux poux rouges & parasites ✨ |
+| 0:19–0:24 | Fond flouté | « Gratuit, écolo, parfait en hiver. Enregistre l'astuce ! » | ✅ Gratuit / ✅ Écolo / ✅ Parfait en hiver apparaissent au fil de la voix, puis 📌 Enregistre l'astuce… |
 
-Le son d'origine (ambiance) est gardé et normalisé à bas niveau : ajouter un **son tendance** directement dans Instagram/TikTok, ce qui aide la portée.
+Voix : prise 1 jusqu'à « poux rouges », puis 2e prise de la fin (elle était enregistrée deux fois). Débruitage léger, compression et normalisation ; l'ambiance d'origine reste en fond, très bas. Une musique tendance peut être ajoutée à faible volume dans l'appli.
 
 ## Légende proposée
 
@@ -48,4 +41,4 @@ python3 overlays.py <dossier_sortie_overlays> <dossier_polices_nunito>
 bash render.sh <sortie.mp4>
 ```
 
-Les chemins des rushes sont en haut de `render.sh`. Nunito vient du paquet npm `@fontsource/nunito@5.0.17`.
+Les chemins des rushes et de la voix off sont en haut de `render.sh`. Nunito vient du paquet npm `@fontsource/nunito@5.0.17`.

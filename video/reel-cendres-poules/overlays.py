@@ -75,7 +75,8 @@ def box(img, cx, top, lines, bg, pad_x=46, pad_y=30, radius=36, shadow=True, gap
     ImageDraw.Draw(img).rounded_rectangle((x0, top, x0 + bw, top + bh), radius, fill=bg)
     y = top + pad_y
     for (t, f, c, hl), w, h in zip(lines, widths, heights):
-        draw_line(img, cx - w / 2, y, t, f, c, hl)
+        if c is not None:
+            draw_line(img, cx - w / 2, y, t, f, c, hl)
         y += h + gap
     return top + bh
 
@@ -120,16 +121,21 @@ step("s2", None, [("⚠️ Bois NON traité", [("NON", TERRA)]), ("uniquement", 
 step("s3", 2, [("Direction", None), ("le poulailler 🐔", None)], None)
 step("s4", 3, [("Verse-les dans leur", None), ("bain de poussière", [("bain de poussière", TERRA)])],
      ["Mélange avec de la terre ou du sable"])
-step("s5", None, [("Elles s'y roulent =", None), ("adieu poux rouges", [("adieu poux rouges", TERRA)]),
+step("s5", None, [("Elles s'y roulent =", None), ("stop aux poux rouges", [("stop aux poux rouges", TERRA)]),
                   ("& parasites ✨", None)], None, top=260)
 
-# --- End card
-im = new()
-b = box(im, W / 2, 330, [("✅ Gratuit", F_BIG, TERRE, None), ("✅ Écolo", F_BIG, TERRE, None),
-                         ("✅ Parfait en hiver", F_BIG, TERRE, None)], CREME + (250,), pad_y=40, gap=18)
-b = box(im, W / 2, b + 40, [("📌 Enregistre l'astuce", F_MED, WHITE, None),
-                            ("& envoie-la à un ami", F_MED, WHITE, None),
-                            ("qui a des poules !", F_MED, MIEL, None)], FOREST + (245,), pad_y=34)
-box(im, W / 2, 1580, [("Mes Poules au Jardin", F_SM, WHITE, None)], TERRA + (235,), pad_y=18, radius=40, shadow=False)
-save(im, "end")
+# --- End card, revealed in 4 stages synced with the voice-over
+def end_card(stage):
+    im = new()
+    vis = lambda k: TERRE if stage >= k else None
+    b = box(im, W / 2, 330, [("✅ Gratuit", F_BIG, vis(1), None), ("✅ Écolo", F_BIG, vis(2), None),
+                             ("✅ Parfait en hiver", F_BIG, vis(3), None)], CREME + (250,), pad_y=40, gap=18)
+    if stage >= 4:
+        box(im, W / 2, b + 40, [("📌 Enregistre l'astuce", F_MED, WHITE, None),
+                                ("& envoie-la à un ami", F_MED, WHITE, None),
+                                ("qui a des poules !", F_MED, MIEL, None)], FOREST + (245,), pad_y=34)
+    box(im, W / 2, 1580, [("Mes Poules au Jardin", F_SM, WHITE, None)], TERRA + (235,), pad_y=18, radius=40, shadow=False)
+    save(im, "end" if stage == 4 else f"end{stage}")
+for k in (1, 2, 3, 4):
+    end_card(k)
 print("ok")
