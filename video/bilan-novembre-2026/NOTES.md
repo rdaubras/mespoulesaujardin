@@ -48,7 +48,7 @@ Cumul depuis novembre 2025 : 387 œufs.
 ## À faire dans TikTok avant de publier
 
 - La voix off est intégrée. Si tu ajoutes un son tendance, mets-le autour de 15–20 % du volume.
-- Choisir la couverture à ~0:01 (« 32 ŒUFS »).
+- Couverture : importer `couverture-bilan-novembre-2026.jpg` (« Modifier la couverture » → « Importer »). Elle est générée par `python3 cover.py sources/cover-fond.png couverture-bilan-novembre-2026.jpg`.
 - Légende proposée :
 
 > 🥚 BILAN DE NOVEMBRE : 32 œufs ! Tenders a pondu 30 œufs à elle seule 🏆, Bouton d'Or est en pleine mue 🪶 et Nuggets… est toujours à la retraite 👵 Et chez vous, ça pond encore en novembre ? 👇
