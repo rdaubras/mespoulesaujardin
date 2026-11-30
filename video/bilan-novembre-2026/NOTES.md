@@ -6,10 +6,12 @@ tags: [tiktok, bilan-ponte, novembre-2026]
 
 # Vidéo TikTok : bilan de novembre 2026
 
-Fichier : `bilan-novembre-2026.mp4` (1080x1920, 31,6 s, 30 fps, avec voix off).
+Fichier : `bilan-novembre-2026.mp4` (1080x1920, 28 s, 30 fps, avec voix off).
 Régénérer : `python3 render.py sources bilan-novembre-2026.mp4 /tmp sources/voix-off.m4a`
 
-La voix off (`sources/voix-off.m4a`) a été coupée de 0,6 s de blanc en tête et normalisée à -14 LUFS. Les scènes sont calées sur les pauses entre les phrases.
+La voix off (`sources/voix-off.m4a`) est montée à partir de 3 morceaux (`VO_KEEP` dans `render.py`). Cela supprime le blanc de tête, le faux départ « 10 œufs de moins… » (~17,6 s) et le « mais 387 œufs » dit deux fois (~23 s). Le son est normalisé à -14 LUFS.
+
+Vidéos : déposer `recolte.mp4` (accroche), `tenders.mp4`, `bouton.mp4` et `nuggets.mp4` dans `sources/`. Chaque vidéo remplace alors la photo fixe de sa scène (recadrée en 9:16, lue en boucle si elle est trop courte).
 
 ## Chiffres
 

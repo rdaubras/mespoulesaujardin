@@ -174,17 +174,46 @@ MOIS = [("NOV\n25", 4), ("DÉC", 23), ("JAN", 27), ("FÉV", 27), ("MAR", 26), ("
         ("MAI", 36), ("JUIN", 49), ("JUIL", 22), ("AOÛT", 31), ("SEPT", 38), ("OCT", 42), ("NOV", 32)]
 
 imgs = {k: Image.open(IMG_DIR / v["img"]).convert("RGB") for k, v in POULES.items()}
-# Les captures fournies portent déjà le prénom en haut : on recadre légèrement pour le garder.
+
+
+class Clip:
+    """Lit une vidéo image par image (en boucle), recadrée en 1080x1920."""
+
+    def __init__(self, path):
+        vf = f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}"
+        self.p = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-stream_loop", "-1", "-i", str(path),
+                                   "-vf", vf, "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                  stdout=subprocess.PIPE)
+
+    def next(self):
+        return Image.frombytes("RGB", (W, H), self.p.stdout.read(W * H * 3)).convert("RGBA")
+
+
+# Vidéos optionnelles : sources/<clé>.mp4 (ou .mov) remplace la photo fixe de la scène.
+# Clés : recolte (accroche), tenders, bouton, nuggets.
+clips = {}
+for key in ("recolte", "tenders", "bouton", "nuggets"):
+    for ext in ("mp4", "mov", "MOV", "MP4"):
+        if (IMG_DIR / f"{key}.{ext}").exists():
+            clips[key] = Clip(IMG_DIR / f"{key}.{ext}")
+            break
+
+
+def background(key, t, dur, zoom_from, zoom_to, focus_y, fallback="tenders"):
+    if key in clips:
+        return clips[key].next()
+    return photo_bg(imgs.get(key, imgs[fallback]), t, dur, zoom_from, zoom_to, focus_y)
 
 # ---------- timeline (secondes) ----------
-# Calé sur les pauses de la voix off (après suppression de 0,6 s de blanc en tête).
-VO_TRIM = 0.6
-S1, S2, S3, S4, S5, S6, END = 0.0, 3.8, 8.6, 12.2, 16.8, 26.35, 31.6
+# Voix off : on garde ces morceaux de l'enregistrement (secondes), ce qui supprime
+# le blanc de tête, le faux départ « 10 œufs de moins… » et le « mais 387 œufs » dit deux fois.
+VO_KEEP = [(0.6, 17.35), (18.95, 22.88), (24.55, 31.65)]
+S1, S2, S3, S4, S5, S6, END = 0.0, 3.8, 8.6, 12.2, 16.75, 23.1, 28.0
 
 
 def scene_hook(t):
     """0-3 s : accroche immédiate (le décrochage d'octobre était à 0:02)."""
-    c = photo_bg(imgs["tenders"], t, 3.0, 1.18, 1.05, 0.55)
+    c = background("recolte", t, 3.0, 1.18, 1.05, 0.55)
     c = shade(c, 0.25, 0.75)
     pop(c, label("BILAN NOVEMBRE", 54, TERRE, MIEL, emo="🥚"), W / 2, 560, t, 0.0, 0.3)
     # gros chiffre
@@ -200,7 +229,7 @@ def scene_hook(t):
 
 def scene_poule(key, t, dur, line1, line1_emo, line2, line2_bg, rank_txt, zoom=(1.02, 1.14)):
     p = POULES[key]
-    c = photo_bg(imgs[key], t, dur, zoom[0], zoom[1], 0.45)
+    c = background(key, t, dur, zoom[0], zoom[1], 0.45)
     c = shade(c, 0.0, 0.8)
     pop(c, label(rank_txt, 44, TERRE, MENTHE, weight="ExtraBold"), W / 2, 960, t, 0.1, 0.3)
     pop(c, label(p["nom"], 96, WHITE, FORET), W / 2, 1090, t, 0.2, 0.35)
@@ -245,11 +274,11 @@ def scene_chart(t):
                    fill=TERRA if last else (122, 98, 80))
     d.line((x0, yb, x1, yb), fill=(122, 98, 80), width=3)
     # voix : « 10 œufs de moins qu'en octobre… jours raccourcissent… mue » puis « 387 œufs en un an »
-    pop(c, label("Octobre 42 → Novembre 32", 50, TERRE, MIEL, weight="ExtraBold"), W / 2, 1520, t, 0.4, 0.3,
-        exit_at=7.0)
+    pop(c, label("Octobre 42 → Novembre 32", 50, TERRE, MIEL, weight="ExtraBold"), W / 2, 1520, t, 0.3, 0.3,
+        exit_at=3.7)
     pop(c, label("-24 % : jours courts + mue", 46, WHITE, TERRA, weight="ExtraBold", emo="🍂"),
-        W / 2, 1640, t, 2.6, 0.3, exit_at=7.0)
-    pop(c, label("387 ŒUFS EN 1 AN", 72, WHITE, FORET, emo="🥚"), W / 2, 1570, t, 7.2, 0.35)
+        W / 2, 1640, t, 1.8, 0.3, exit_at=3.7)
+    pop(c, label("387 ŒUFS EN 1 AN", 72, WHITE, FORET, emo="🥚"), W / 2, 1570, t, 3.95, 0.35)
     return c
 
 
@@ -306,10 +335,15 @@ def frame(t):
 def audio_args():
     """Voix off : blanc de tête coupé, passe-haut, volume normalisé, fondu de fin."""
     if len(sys.argv) > 4:
-        af = (f"atrim=start={VO_TRIM},asetpts=PTS-STARTPTS,highpass=f=80,"
-              f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad,"
-              f"afade=t=out:st={END - 0.4}:d=0.4")
-        return ["-i", sys.argv[4], "-filter_complex", f"[1:a]{af}[a]", "-map", "0:v", "-map", "[a]"]
+        n = len(VO_KEEP)
+        parts = [f"[1:a]asplit={n}" + "".join(f"[s{i}]" for i in range(n))]
+        for i, (a, b) in enumerate(VO_KEEP):
+            parts.append(f"[s{i}]atrim={a}:{b},asetpts=PTS-STARTPTS,"
+                         f"afade=t=in:d=0.02,afade=t=out:st={b - a - 0.03:.2f}:d=0.03[k{i}]")
+        parts.append("".join(f"[k{i}]" for i in range(n)) + f"concat=n={n}:v=0:a=1,highpass=f=80,"
+                     f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad,"
+                     f"afade=t=out:st={END - 0.4}:d=0.4[a]")
+        return ["-i", sys.argv[4], "-filter_complex", ";".join(parts), "-map", "0:v", "-map", "[a]"]
     return ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
 
 
@@ -321,13 +355,16 @@ def main():
            "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", OUT]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    checks = {int(s * FPS) for s in (0.5, 3.0, 6.0, 10.0, 14.0, 17.5, 21.0, 26.0)}
     for i in range(nframes):
-        proc.stdin.write(frame(i / FPS).tobytes())
+        f = frame(i / FPS)
+        proc.stdin.write(f.tobytes())
+        if i in checks and len(sys.argv) > 3:  # vignettes de contrôle
+            f.save(f"{sys.argv[3]}/check_{i / FPS:04.1f}.jpg", quality=85)
     proc.stdin.close()
     proc.wait()
-    if len(sys.argv) > 3:  # vignettes de contrôle
-        for s in (0.5, 3.0, 6.0, 10.0, 14.0, 18.5, 25.0, 29.0):
-            frame(s).save(f"{sys.argv[3]}/check_{s:04.1f}.jpg", quality=85)
+    for c in clips.values():
+        c.p.kill()
 
 
 if __name__ == "__main__":
