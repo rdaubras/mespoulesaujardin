@@ -6,6 +6,7 @@ Usage : python3 render.py <dossier_images> <sortie.mp4> [dossier_vignettes] [voi
 """
 import math
 import subprocess
+import tempfile
 import sys
 from pathlib import Path
 
@@ -189,14 +190,39 @@ class Clip:
         return Image.frombytes("RGB", (W, H), self.p.stdout.read(W * H * 3)).convert("RGBA")
 
 
-# Vidéos optionnelles : sources/<clé>.mp4 (ou .mov) remplace la photo fixe de la scène.
-# Clés : recolte (accroche), tenders, bouton, nuggets.
+# Plans vidéo par scène : (fichier dans sources/, début, fin, vitesse, recadrage éventuel).
+# rushs-B.mp4 est en bandes noires à partir de 13,1 s : on recadre la zone utile 9:16.
+LB = "crop=960:1704:0:108"
+SCENE_CLIPS = {
+    "recolte": [("rushs-B.mp4", 14.6, 18.4, 1.0, LB)],          # œuf au nid, main qui le prend
+    "tenders": [("rushs-A.mp4", 14.6, 17.6, 1.0, None),
+                ("rushs-B.mp4", 2.0, 3.8, 1.0, None)],
+    "bouton": [("rushs-A.mp4", 18.0, 21.6, 1.0, None)],
+    "nuggets": [("rushs-A.mp4", 11.4, 14.2, 0.62, None)],       # léger ralenti
+    "fin": [("rushs-A.mp4", 0.0, 4.9, 1.0, None)],              # œuf en main, poules derrière
+}
+TMP = Path(tempfile.mkdtemp())
+
+
+def build_clip(key, segs):
+    """Assemble les plans d'une scène en un fichier 1080x1920 30 i/s."""
+    out = TMP / f"{key}.mp4"
+    inputs, chains = [], []
+    for i, (f, a, b, speed, crop) in enumerate(segs):
+        inputs += ["-i", str(IMG_DIR / f)]
+        pre = f"{crop}," if crop else ""
+        chains.append(f"[{i}:v]trim={a}:{b},setpts=(PTS-STARTPTS)/{speed},{pre}"
+                      f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},setsar=1[v{i}]")
+    fc = ";".join(chains) + ";" + "".join(f"[v{i}]" for i in range(len(segs))) + f"concat=n={len(segs)}:v=1:a=0[v]"
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", fc, "-map", "[v]",
+                    "-c:v", "libx264", "-crf", "16", "-preset", "veryfast", str(out)], check=True)
+    return out
+
+
 clips = {}
-for key in ("recolte", "tenders", "bouton", "nuggets"):
-    for ext in ("mp4", "mov", "MOV", "MP4"):
-        if (IMG_DIR / f"{key}.{ext}").exists():
-            clips[key] = Clip(IMG_DIR / f"{key}.{ext}")
-            break
+for key, segs in SCENE_CLIPS.items():
+    if all((IMG_DIR / sg[0]).exists() for sg in segs):
+        clips[key] = Clip(build_clip(key, segs))
 
 
 def background(key, t, dur, zoom_from, zoom_to, focus_y, fallback="tenders"):
@@ -214,16 +240,16 @@ S1, S2, S3, S4, S5, S6, END = 0.0, 3.8, 8.6, 12.2, 16.75, 23.1, 28.0
 def scene_hook(t):
     """0-3 s : accroche immédiate (le décrochage d'octobre était à 0:02)."""
     c = background("recolte", t, 3.0, 1.18, 1.05, 0.55)
-    c = shade(c, 0.25, 0.75)
-    pop(c, label("BILAN NOVEMBRE", 54, TERRE, MIEL, emo="🥚"), W / 2, 560, t, 0.0, 0.3)
+    c = shade(c, 0.1, 0.8)
+    pop(c, label("BILAN NOVEMBRE", 54, TERRE, MIEL, emo="🥚"), W / 2, 230, t, 0.0, 0.3)
     # gros chiffre
     n = int(round(32 * ease_out(prog(t, 0.1, 0.9))))
     big = label(f"{n} ŒUFS", 190, WHITE, None, pad=(10, 0), stroke=6)
-    pop(c, big, W / 2, 800, t, 0.05, 0.35)
+    pop(c, big, W / 2, 1120, t, 0.05, 0.35)
     l1 = label("dont 30 pondus par", 62, WHITE, None, pad=(10, 0), weight="ExtraBold", stroke=4)
     l2 = label("UNE SEULE POULE", 82, WHITE, TERRA, emo="🤯")
-    pop(c, l1, W / 2, 1060, t, 1.3, 0.3)
-    pop(c, l2, W / 2, 1180, t, 1.9, 0.35)
+    pop(c, l1, W / 2, 1310, t, 1.3, 0.3)
+    pop(c, l2, W / 2, 1420, t, 1.9, 0.35)
     return c
 
 
@@ -283,24 +309,18 @@ def scene_chart(t):
 
 
 def scene_cta(t):
-    """Fin : question pour booster les commentaires + boucle vers le début."""
-    trio = [imgs["tenders"], imgs["bouton"], imgs["nuggets"]]
-    c = Image.new("RGBA", (W, H), FORET + (255,))
-    tw_, th_ = 330, 560
-    for i, im in enumerate(trio):
-        p = ease_back(prog(t, 0.1 + i * 0.15, 0.4))
-        tile = cover(im, tw_, th_).convert("RGBA")
-        mask = Image.new("L", (tw_, th_), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, tw_ - 1, th_ - 1), radius=30, fill=255)
-        tile.putalpha(mask)
-        paste_scaled(c, tile, 45 + tw_ / 2 + i * (tw_ + 7.5), 640, p, clamp(p * 2))
-    pop(c, label("ET TOI ?", 110, MIEL, None, pad=(10, 0)), W / 2, 1110, t, 0.6, 0.35)
-    pop(c, label("Combien d'œufs en novembre", 50, WHITE, None, pad=(10, 0), weight="ExtraBold"),
-        W / 2, 1250, t, 0.9, 0.3)
-    pop(c, label("chez tes poules ?", 50, WHITE, None, pad=(10, 0), weight="ExtraBold", emo="👇"),
-        W / 2, 1320, t, 1.0, 0.3)
-    pop(c, label("Abonne-toi pour le bilan de décembre", 38, TERRE, CREME, weight="Bold", pad=(30, 16)),
-        W / 2, 1500, t, 1.6, 0.3)
+    """Fin : question pour booster les commentaires."""
+    if "fin" in clips:
+        c = shade(clips["fin"].next(), 0.15, 0.85)
+    else:
+        c = Image.new("RGBA", (W, H), FORET + (255,))
+    pop(c, label("ET TOI ?", 120, MIEL, None, pad=(10, 0), stroke=6), W / 2, 1000, t, 0.3, 0.35)
+    pop(c, label("Combien d'œufs en novembre", 52, WHITE, None, pad=(10, 0), weight="ExtraBold", stroke=4),
+        W / 2, 1150, t, 0.6, 0.3)
+    pop(c, label("chez tes poules ?", 52, WHITE, None, pad=(10, 0), weight="ExtraBold", stroke=4, emo="👇"),
+        W / 2, 1225, t, 0.7, 0.3)
+    pop(c, label("Abonne-toi pour le bilan de décembre", 40, TERRE, CREME, weight="Bold", pad=(30, 16)),
+        W / 2, 1400, t, 1.6, 0.3)
     return c
 
 
@@ -352,7 +372,7 @@ def main():
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
            *audio_args(),
-           "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+           "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "21",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", OUT]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     checks = {int(s * FPS) for s in (0.5, 3.0, 6.0, 10.0, 14.0, 17.5, 21.0, 26.0)}

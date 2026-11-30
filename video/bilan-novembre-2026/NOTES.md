@@ -11,7 +11,12 @@ Régénérer : `python3 render.py sources bilan-novembre-2026.mp4 /tmp sources/v
 
 La voix off (`sources/voix-off.m4a`) est montée à partir de 3 morceaux (`VO_KEEP` dans `render.py`). Cela supprime le blanc de tête, le faux départ « 10 œufs de moins… » (~17,6 s) et le « mais 387 œufs » dit deux fois (~23 s). Le son est normalisé à -14 LUFS.
 
-Vidéos : déposer `recolte.mp4` (accroche), `tenders.mp4`, `bouton.mp4` et `nuggets.mp4` dans `sources/`. Chaque vidéo remplace alors la photo fixe de sa scène (recadrée en 9:16, lue en boucle si elle est trop courte).
+Vidéos : les plans viennent de `sources/rushs-A.mp4` et `sources/rushs-B.mp4`, deux exports CapCut non versionnés car trop lourds. Le découpage par scène est dans `SCENE_CLIPS` (`render.py`) :
+- accroche : l'œuf au nid, puis la main qui le prend ;
+- Tenders : A 14,6–17,6 s et B 2,0–3,8 s ;
+- Bouton d'Or : A 18,0–21,6 s ;
+- Nuggets : A 11,4–14,2 s, au ralenti ;
+- fin : œuf en main avec les poules derrière.
 
 ## Chiffres
 
@@ -51,7 +56,7 @@ Cumul depuis novembre 2025 : 387 œufs.
 
 ## Pistes pour décembre
 
-- Filmer **de vrais plans vidéo** (main qui ramasse un œuf, poules qui courent) plutôt que des photos fixes : le mouvement retient mieux au début.
+- Filmer 4–5 s de plus sur Nuggets : son plan est ralenti faute de longueur.
 - Faire une vidéo dédiée à la mue de Bouton d'Or (sujet très recherché en hiver).
 
 ## Script de la voix off
