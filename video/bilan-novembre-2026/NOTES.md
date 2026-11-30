@@ -6,8 +6,10 @@ tags: [tiktok, bilan-ponte, novembre-2026]
 
 # Vidéo TikTok : bilan de novembre 2026
 
-Fichier : `bilan-novembre-2026.mp4` (1080x1920, 25 s, 30 fps, piste audio muette).
-Régénérer : `python3 render.py sources bilan-novembre-2026.mp4`
+Fichier : `bilan-novembre-2026.mp4` (1080x1920, 31,6 s, 30 fps, avec voix off).
+Régénérer : `python3 render.py sources bilan-novembre-2026.mp4 /tmp sources/voix-off.m4a`
+
+La voix off (`sources/voix-off.m4a`) a été coupée de 0,6 s de blanc en tête et normalisée à -14 LUFS. Les scènes sont calées sur les pauses entre les phrases.
 
 ## Chiffres
 
@@ -31,14 +33,14 @@ Cumul depuis novembre 2025 : 387 œufs.
 ## Choix de montage qui en découlent
 
 1. **Accroche dès la 1re seconde** : « 32 ŒUFS… dont 30 pondus par UNE SEULE POULE 🤯 ». Le chiffre et le mystère arrivent avant 0:02.
-2. **25 s au lieu d'une vidéo longue** : un taux de visionnage complet plus élevé.
+2. **Vidéo courte (~30 s)** : un taux de visionnage complet plus élevé.
 3. **Une scène par poule (~4 s)**, avec un compteur animé : chaque scène relance l'attention.
 4. **Barre de progression en haut** : le spectateur voit que la fin approche.
 5. **Fin avec une question** (« Et toi, combien d'œufs en novembre ? 👇 ») pour faire monter les commentaires (26 en octobre).
 
 ## À faire dans TikTok avant de publier
 
-- Ajouter un **son tendance** (la vidéo est muette exprès).
+- La voix off est intégrée. Si tu ajoutes un son tendance, mets-le autour de 15–20 % du volume.
 - Choisir la couverture à ~0:01 (« 32 ŒUFS »).
 - Légende proposée :
 
@@ -49,3 +51,12 @@ Cumul depuis novembre 2025 : 387 œufs.
 
 - Filmer **de vrais plans vidéo** (main qui ramasse un œuf, poules qui courent) plutôt que des photos fixes : le mouvement retient mieux au début.
 - Faire une vidéo dédiée à la mue de Bouton d'Or (sujet très recherché en hiver).
+
+## Script de la voix off
+
+1. « 32 œufs ce mois-ci… et 30 viennent d'une seule poule ! »
+2. « Tenders, c'est la machine : 23 en septembre, 27 en octobre… et 30 en novembre ! »
+3. « Bouton d'Or, elle, seulement 2… normal, elle est en pleine mue. »
+4. « Et Nuggets… zéro. Depuis un an ! C'est ma petite retraitée, mais c'est la plus chouchoutée. »
+5. « 10 œufs de moins qu'en octobre : les jours raccourcissent et la mue passe par là. Mais 387 œufs en un an, quand même ! »
+6. « Et chez toi, ça pond encore ? Dis-le-moi en commentaire, et abonne-toi pour le bilan de décembre ! »

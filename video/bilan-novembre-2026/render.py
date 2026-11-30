@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rendu de la vidéo TikTok « Bilan de novembre 2026 » (1080x1920, 30 fps).
 
-Usage : python3 render.py <dossier_images> <sortie.mp4>
+Usage : python3 render.py <dossier_images> <sortie.mp4> [dossier_vignettes] [voix_off.m4a]
   dossier_images doit contenir nuggets.jpg, tenders.jpg, boutondor.jpg
 """
 import math
@@ -177,7 +177,9 @@ imgs = {k: Image.open(IMG_DIR / v["img"]).convert("RGB") for k, v in POULES.item
 # Les captures fournies portent déjà le prénom en haut : on recadre légèrement pour le garder.
 
 # ---------- timeline (secondes) ----------
-S1, S2, S3, S4, S5, S6, END = 0.0, 3.0, 7.5, 11.5, 15.5, 21.0, 25.0
+# Calé sur les pauses de la voix off (après suppression de 0,6 s de blanc en tête).
+VO_TRIM = 0.6
+S1, S2, S3, S4, S5, S6, END = 0.0, 3.8, 8.6, 12.2, 16.8, 26.35, 31.6
 
 
 def scene_hook(t):
@@ -191,8 +193,8 @@ def scene_hook(t):
     pop(c, big, W / 2, 800, t, 0.05, 0.35)
     l1 = label("dont 30 pondus par", 62, WHITE, None, pad=(10, 0), weight="ExtraBold", stroke=4)
     l2 = label("UNE SEULE POULE", 82, WHITE, TERRA, emo="🤯")
-    pop(c, l1, W / 2, 1060, t, 0.9, 0.3)
-    pop(c, l2, W / 2, 1180, t, 1.2, 0.35)
+    pop(c, l1, W / 2, 1060, t, 1.3, 0.3)
+    pop(c, l2, W / 2, 1180, t, 1.9, 0.35)
     return c
 
 
@@ -217,7 +219,7 @@ def scene_chart(t):
     c = Image.new("RGBA", (W, H), CREME + (255,))
     d = ImageDraw.Draw(c)
     pop(c, label("UN AN DE PONTE", 64, WHITE, FORET), W / 2, 220, t, 0.0, 0.3)
-    pop(c, label("387 œufs en 13 mois", 48, TERRE, None, pad=(10, 0), weight="ExtraBold", emo="🥚"),
+    pop(c, label("nov. 2025 → nov. 2026", 44, (122, 98, 80), None, pad=(10, 0), weight="ExtraBold"),
         W / 2, 330, t, 0.3, 0.3)
     x0, x1, yb, ytop = 70, W - 70, 1350, 520
     n = len(MOIS)
@@ -227,7 +229,7 @@ def scene_chart(t):
     fv = font(34, "ExtraBold")
     fm = font(24, "Bold")
     for i, (m, v) in enumerate(MOIS):
-        grow = ease_out(prog(t, 0.4 + i * 0.12, 0.5))
+        grow = ease_out(prog(t, 0.05 + i * 0.06, 0.45))
         h = (yb - ytop) * v / mx * grow
         xc = x0 + slot * (i + 0.5)
         last = i == n - 1
@@ -242,9 +244,12 @@ def scene_chart(t):
             d.text((xc - text_w(d, part, fm) / 2, yb + 16 + j * 28), part, font=fm,
                    fill=TERRA if last else (122, 98, 80))
     d.line((x0, yb, x1, yb), fill=(122, 98, 80), width=3)
-    pop(c, label("Octobre 42 → Novembre 32", 50, TERRE, MIEL, weight="ExtraBold"), W / 2, 1520, t, 2.2, 0.3)
+    # voix : « 10 œufs de moins qu'en octobre… jours raccourcissent… mue » puis « 387 œufs en un an »
+    pop(c, label("Octobre 42 → Novembre 32", 50, TERRE, MIEL, weight="ExtraBold"), W / 2, 1520, t, 0.4, 0.3,
+        exit_at=7.0)
     pop(c, label("-24 % : jours courts + mue", 46, WHITE, TERRA, weight="ExtraBold", emo="🍂"),
-        W / 2, 1640, t, 2.8, 0.3)
+        W / 2, 1640, t, 2.6, 0.3, exit_at=7.0)
+    pop(c, label("387 ŒUFS EN 1 AN", 72, WHITE, FORET, emo="🥚"), W / 2, 1570, t, 7.2, 0.35)
     return c
 
 
@@ -298,11 +303,21 @@ def frame(t):
     return c.convert("RGB")
 
 
+def audio_args():
+    """Voix off : blanc de tête coupé, passe-haut, volume normalisé, fondu de fin."""
+    if len(sys.argv) > 4:
+        af = (f"atrim=start={VO_TRIM},asetpts=PTS-STARTPTS,highpass=f=80,"
+              f"loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100,apad,"
+              f"afade=t=out:st={END - 0.4}:d=0.4")
+        return ["-i", sys.argv[4], "-filter_complex", f"[1:a]{af}[a]", "-map", "0:v", "-map", "[a]"]
+    return ["-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo"]
+
+
 def main():
     nframes = int(END * FPS)
     cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
            "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+           *audio_args(),
            "-shortest", "-c:v", "libx264", "-preset", "medium", "-crf", "18",
            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", OUT]
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
@@ -311,7 +326,7 @@ def main():
     proc.stdin.close()
     proc.wait()
     if len(sys.argv) > 3:  # vignettes de contrôle
-        for s in (0.5, 2.5, 5.5, 9.5, 13.5, 19.5, 24.5):
+        for s in (0.5, 3.0, 6.0, 10.0, 14.0, 18.5, 25.0, 29.0):
             frame(s).save(f"{sys.argv[3]}/check_{s:04.1f}.jpg", quality=85)
 
 
