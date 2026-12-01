@@ -5,11 +5,18 @@
 - **Voix off :** `MyRec_1201_1700.m4a` (42 s)
 - **Montage :** 61,2 s, vertical 1080×1920 (Reels / TikTok / Shorts)
 - **Fichiers :**
-  - `jour01-vers-de-farine_dynamique.mp4` : **version à publier** (41,4 s, voix off seule, plans coupés au rythme des phrases)
+  - `jour01-vers-de-farine_soustitres.mp4` : **version à publier** (41,4 s, voix off seule, sous-titres dynamiques mot par mot)
+  - `jour01-vers-de-farine_dynamique.mp4` : même montage sans sous-titres, avec bandeaux
   - `jour01-vers-de-farine_final.mp4` : version longue (61 s, voix off + ambiance)
   - `jour01-vers-de-farine_sans-voix.mp4` : première version, ambiance seule
 
-### Version dynamique (à publier)
+### Sous-titres dynamiques
+
+- Texte transcrit avec Whisper (small, en local), qui donne l'heure de chaque mot, puis corrigé d'après le script (« Souleuil » → « Sous l'œil », « qu'ils se lâchent » → « qui se cache »…).
+- 1 à 4 mots par ligne, en majuscules, au centre de l'image, le mot prononcé passe en jaune, petit effet « pop » à chaque nouvelle ligne.
+- Les bandeaux du milieu sont retirés, car ils répétaient la voix. On garde le titre « Jour 1 » et la fin « Rendez-vous demain / @mespoulesaujardin ».
+
+### Version dynamique
 
 Son d'origine supprimé, voix off seule, sans temps mort : chaque phrase porte ses plans.
 
