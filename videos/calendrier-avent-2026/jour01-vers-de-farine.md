@@ -2,23 +2,44 @@
 
 - **Date :** 1er décembre 2026
 - **Rushes :** `lv_0_20261201160141.mp4` (début, 28 s) + `1000151418.mp4` (suite, 30 s)
-- **Montage :** 58,7 s, vertical 1080×1920 (Reels / TikTok / Shorts)
-- **Fichier :** `jour01-vers-de-farine_sans-voix.mp4` (titres incrustés, son d'ambiance d'origine)
+- **Voix off :** `MyRec_1201_1700.m4a` (42 s)
+- **Montage :** 61,2 s, vertical 1080×1920 (Reels / TikTok / Shorts)
+- **Fichiers :**
+  - `jour01-vers-de-farine_final.mp4` : version à publier (voix off + ambiance baissée sous la voix)
+  - `jour01-vers-de-farine_sans-voix.mp4` : première version, ambiance seule
+
+### Calage de la voix (version finale)
+
+La voix est découpée aux pauses et chaque phrase est posée sur ses images. Entre les phrases, on entend les poules.
+Le panoramique vers les lutins (3,6–6,0 s des rushes) est déplacé à 5,8 s pour tomber sur « sous l'œil des lutins ».
+La dernière image est figée 2,5 s pour finir la phrase « Abonne-toi ».
+
+| Voix (s) | Phrase | Vidéo (s) |
+|---|---|---|
+| 0,0–8,5 | Jour 1… / …sous l'œil des lutins | 0,0 |
+| 8,5–11,7 | Et ça inspecte… | 8,6 |
+| 11,7–16,8 | On ouvre la première case… des vers de farine ! | 12,9 |
+| 16,8–23,0 | Plein de protéines… avec modération | 18,4 |
+| 23,0–26,3 | Et là… c'est le festin | 28,8 |
+| 26,3–29,0 | Petite livraison à la main | 38,5 |
+| 29,0–31,5 | En moins d'une minute… | 43,6 |
+| 31,5–34,2 | Les lutins, eux… | 49,5 |
+| 34,2–42,1 | Bilan… Abonne-toi | 52,6 |
 
 ## Déroulé du montage
 
 | Temps | Image | Titre à l'écran |
 |---|---|---|
 | 0:00–0:04 | Les poules découvrent la boîte | CALENDRIER DE L'AVENT DES POULES / JOUR 1 |
-| 0:04–0:06 | Les lutins sur la mangeoire | |
-| 0:06–0:12 | Les poules inspectent la boîte | |
+| 0:04–0:08 | Les poules à la boîte, puis panoramique sur les lutins | |
+| 0:08–0:12 | Les poules inspectent la boîte | |
 | 0:12–0:16 | On ouvre la case | |
 | 0:16–0:28 | Le bol de vers de farine dans la paille, posé au sol | Surprise : des vers de farine ! |
 | 0:28–0:38 | Le festin autour du bol | |
 | 0:38–0:43 | Vers donnés à la main | Service à la main |
 | 0:43–0:49 | On finit le bol | |
 | 0:49–0:52 | Les lutins | Les lutins surveillent... |
-| 0:52–0:58 | Boîte renversée, bol vide | Plus une miette ! Rendez-vous demain pour le jour 2 |
+| 0:52–1:01 | Boîte renversée, bol vide (dernière image figée) | Plus une miette ! puis Rendez-vous demain pour le jour 2 @mespoulesaujardin |
 
 ## Script de la voix off (~55 s)
 
