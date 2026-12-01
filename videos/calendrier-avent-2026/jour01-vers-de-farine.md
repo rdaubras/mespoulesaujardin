@@ -5,10 +5,28 @@
 - **Voix off :** `MyRec_1201_1700.m4a` (42 s)
 - **Montage :** 61,2 s, vertical 1080×1920 (Reels / TikTok / Shorts)
 - **Fichiers :**
-  - `jour01-vers-de-farine_final.mp4` : version à publier (voix off + ambiance baissée sous la voix)
+  - `jour01-vers-de-farine_dynamique.mp4` : **version à publier** (41,4 s, voix off seule, plans coupés au rythme des phrases)
+  - `jour01-vers-de-farine_final.mp4` : version longue (61 s, voix off + ambiance)
   - `jour01-vers-de-farine_sans-voix.mp4` : première version, ambiance seule
 
-### Calage de la voix (version finale)
+### Version dynamique (à publier)
+
+Son d'origine supprimé, voix off seule, sans temps mort : chaque phrase porte ses plans.
+
+| Vidéo (s) | Phrase | Plans (rushes) |
+|---|---|---|
+| 0,0–5,8 | Jour 1… ont reçu leur calendrier | début 0–3,6 + 6,0–8,2 |
+| 5,8–8,1 | …sous l'œil des lutins | début 3,8–6,1 (panoramique lutins) |
+| 8,1–11,3 | Et ça inspecte… | début 8,2–11,4 |
+| 11,3–16,4 | On ouvre la case… des vers de farine ! | début 12,0–12,8 + 13,8–18,1 |
+| 16,4–22,6 | Plein de protéines… avec modération | début 18,8–22,0 + 24,0–27,0 |
+| 22,6–25,9 | Et là… c'est le festin | début 27,0–28,3 + suite 1,0–3,0 |
+| 25,9–28,6 | Petite livraison à la main | suite 10,0–12,7 |
+| 28,6–31,1 | En moins d'une minute… | suite 16,0–18,5 |
+| 31,1–33,8 | Les lutins, eux… | suite 21,3–24,0 |
+| 33,8–41,4 | Bilan… Abonne-toi | suite 24,8–30,3 + image figée 2,1 s |
+
+### Calage de la voix (version longue)
 
 La voix est découpée aux pauses et chaque phrase est posée sur ses images. Entre les phrases, on entend les poules.
 Le panoramique vers les lutins (3,6–6,0 s des rushes) est déplacé à 5,8 s pour tomber sur « sous l'œil des lutins ».
