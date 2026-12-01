@@ -1,0 +1,25 @@
+{
+  "jour": 1,
+  "titre": "Les lutins farceurs débarquent au poulailler !",
+  "voix": "/root/.claude/uploads/fada3b75-4b9c-553a-aee6-0d27b28d16df/f326434b-MyRec_1201_1229.m4a",
+  "phrases": [
+    {"debut_rec": 0.33,  "fin_rec": 3.12,  "position_video": 0.15,
+     "texte": ["Jour 1 du calendrier", "de l'Avent des poules !"]},
+    {"debut_rec": 3.12,  "fin_rec": 5.95,  "position_video": 3.05,
+     "texte": ["Ce matin, un colis mystère", "attendait devant le poulailler…"]},
+    {"debut_rec": 5.95,  "fin_rec": 9.30,  "position_video": 6.00,
+     "texte": ["Nuggets, Bouton d'Or et Tenders", "ont tout de suite lancé l'inspection !"]},
+    {"debut_rec": 9.30,  "fin_rec": 11.33, "position_video": 9.40,
+     "texte": ["On ouvre…", "et surprise !"]},
+    {"debut_rec": 11.33, "fin_rec": 16.75, "position_video": 11.80,
+     "texte": ["Une lettre du Père Noël !", "Il nous envoie deux de ses lutins", "pour surveiller les filles jusqu'à Noël."]},
+    {"debut_rec": 16.75, "fin_rec": 20.85, "position_video": 17.40,
+     "texte": ["Mais attention…", "ce sont des lutins farceurs.", "Chaque nuit, ils préparent", "une nouvelle bêtise !"]},
+    {"debut_rec": 20.85, "fin_rec": 22.38, "position_video": 21.80,
+     "texte": ["Les filles, vous validez ?"]},
+    {"debut_rec": 22.38, "fin_rec": 27.35, "position_video": 23.70,
+     "texte": ["Et ce n'est pas tout :", "le calendrier de l'Avent des poules !", "24 surprises, rien que pour elles."]},
+    {"debut_rec": 27.35, "fin_rec": 31.80, "position_video": 28.80,
+     "texte": ["Qu'est-ce que les lutins", "vont inventer cette nuit ?", "Réponse demain,", "pour le Jour 2 !"]}
+  ]
+}
