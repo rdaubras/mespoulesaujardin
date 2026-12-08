@@ -43,6 +43,12 @@ Fichiers :
 - montage : [scripts/2026-10-01-porte-omlet-v2-render.sh](scripts/2026-10-01-porte-omlet-v2-render.sh) (ffmpeg)
 - suivi du « 4 » → « 3 » : [scripts/2026-10-01-porte-omlet-v2-track-keycap.py](scripts/2026-10-01-porte-omlet-v2-track-keycap.py)
 
+## Couverture
+
+1080×1920. Fond : la première image de la vidéo (poules et tournevis, sans texte incrusté). Médaillon : les piles rechargées. Textes : « TUTO PORTE OMLET », « PORTE AUTO EN PANNE ? », « JUSTE LES PILES ! et c'est reparti ! ».
+Tout le texte tient dans la zone visible de la grille du profil (recadrage 3:4 au centre, y de 240 à 1680).
+Script : [scripts/2026-10-01-porte-omlet-v2-cover.py](scripts/2026-10-01-porte-omlet-v2-cover.py)
+
 ## Légende proposée pour la republication
 
 > Porte automatique qui ne s'ouvre plus ? 🔋 Neuf fois sur dix, ce sont juste les piles. 3 vis, des piles rechargées, on vérifie les réglages, et c'est reparti 🐔
