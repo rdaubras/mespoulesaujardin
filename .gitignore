@@ -13,3 +13,9 @@ desktop.ini
 *.tmp
 *.bak
 ~$*
+
+# Vidéos (trop lourdes pour git)
+*.mp4
+*.wav
+video/*/src/
+video/*/out/
