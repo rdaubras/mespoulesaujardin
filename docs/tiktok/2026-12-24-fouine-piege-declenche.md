@@ -47,6 +47,14 @@ Logo « 🐔 Mes Poules au Jardin » en bas pendant toute la vidéo. Son de la c
 
 Pour refaire le montage : `tiktok/montage/overlays.js` (textes en PNG via Playwright) puis `tiktok/montage/render.py` (image, son, encodage). Polices : `@fontsource/montserrat` et `@fontsource/anton` (npm).
 
+## Couverture
+
+![[2026-12-24-couverture-fouine.jpg]]
+
+Image à 7,12 s : la fouine recule, l'œil brille, la cage bascule. Textes : « CAMÉRA DE NUIT · 1H18 », « LE PIÈGE A SAUTÉ… 🪤 », bandeau rouge « MAIS ELLE… », « s'échappe en 0,2 s 😱 ». Les textes restent dans la zone centrale 3:4 visible dans la grille du profil.
+
+Pour la refaire : extraire l'image (`ffmpeg -ss 7.12 -frames:v 1`), recadrer x=330 sur 608x1080, agrandir en 1080x1920 avec contraste et vignette, puis `node tiktok/montage/cover.js FONTS bg.png sortie.jpg`.
+
 ## Publication
 
 **Légende proposée :**
@@ -56,5 +64,4 @@ Pour refaire le montage : `tiktok/montage/overlays.js` (textes en PNG via Playwr
 - Publier **aujourd'hui** : le texte final dit « ce soir ».
 - Mettre un son tendance en fond dans TikTok à 10–20 % du volume, en gardant le son d'origine (le claquement).
 - Épingler un commentaire avec le lien vers l'épisode précédent ; répondre aux commentaires en vidéo.
-- Couverture : l'image « CLAC ! » ou l'arrêt sur image avec le cercle rouge.
 - Réglementation du piégeage de la fouine (déclaration en mairie, visite quotidienne de la cage, statut ESOD selon le département) : à vérifier avant d'en parler dans les commentaires.
