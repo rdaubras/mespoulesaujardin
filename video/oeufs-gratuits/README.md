@@ -15,3 +15,5 @@ cd build && python audio.py
 python video.py --audio mix_norm
 ```
 Dépendances : ffmpeg, Python 3 + numpy + pillow, polices Inter et Noto Color Emoji.
+
+Polices de `cover_hybrid.py` (Google Fonts, licence OFL) à placer dans `fonts/` : Alfa Slab One, Caveat.

@@ -9,7 +9,7 @@ tags: [video, montage, rentabilite, nuggets]
 ## Livrables
 - `oeufs-gratuits_1080x1920.mp4` : version finale (voix + musique + bruitages), 45,7 s, H.264/AAC, −14 LUFS
 - `oeufs-gratuits_sans-musique.mp4` : même montage, voix + bruitages seulement (pour ajouter un son tendance dans l'appli)
-- `video/oeufs-gratuits/couvertures/couverture_oeufs.jpg` (recommandée) et `couverture_nuggets.jpg` : couvertures 1080×1920, texte dans la zone 3:4 visible sur la grille de profil
+- `video/oeufs-gratuits/couvertures/couverture_hybride.jpg` (recommandée : vraie photo + panneau bois, ardoise, pièces, polaroïd des œufs), `couverture_oeufs.jpg` et `couverture_nuggets.jpg` : couvertures 1080×1920, texte dans la zone 3:4 visible sur la grille de profil
 - Scripts : [[../../video/oeufs-gratuits/README|video/oeufs-gratuits]]
 
 ## Choix de montage
