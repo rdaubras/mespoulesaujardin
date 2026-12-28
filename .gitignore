@@ -13,3 +13,6 @@ desktop.ini
 *.tmp
 *.bak
 ~$*
+
+# Exports vidéo (trop lourds pour git)
+exports/
