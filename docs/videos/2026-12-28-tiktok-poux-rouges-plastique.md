@@ -15,6 +15,11 @@ tags: [tiktok, poux-rouges, poulailler, entretien, montage]
 - Voix off : `MyRec_1227_21201.m4a` (62,5 s)
 - Export : `exports/tiktok-poux-rouges-plastique.mp4` (pas versionné dans git)
 
+## Couverture
+- Fichier : `exports/couverture-poux-rouges.jpg` (1080×1920, pas versionné).
+- Fond : mon plan « doigt sur la jonction des caillebotis ». Médaillon loupe avec la vraie photo macro du pou rouge (crédit D. Loarie / iNaturalist, CC BY 4.0, inscrit dans la loupe).
+- Titre : « MÊME EN / PLASTIQUE / POUX ROUGES ! » + « Les 3 cachettes à surveiller ». Le texte reste dans la zone centrale visible sur la grille du profil.
+
 ## Choix de montage
 - Ouverture directe : bouton de porte + ouverture, zoom rapide, son d'alerte. Pas d'intro ni de logo.
 - Un plan toutes les 1,2 à 4 s (30 plans).
