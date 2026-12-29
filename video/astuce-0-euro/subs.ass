@@ -1,0 +1,80 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Nunito Black,90,&H00EFF6FA&,&H00EFF6FA&,&H00161F2A&,&H96000000&,0,0,0,0,100,100,0,0,1,8,3,2,60,60,560,1
+Style: Badge,Nunito Black,74,&H00EFF6FA&,&H00EFF6FA&,&H00161F2A&,&H96000000&,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+Style: Big,Nunito Black,330,&H0060B8F0&,&H0060B8F0&,&H00161F2A&,&H96000000&,0,0,0,0,100,100,0,0,1,14,6,5,0,0,0,1
+Style: BigLabel,Nunito Black,90,&H00EFF6FA&,&H00EFF6FA&,&H00161F2A&,&H96000000&,0,0,0,0,100,100,6,0,1,7,3,5,0,0,0,1
+Style: Cta,Nunito Black,104,&H00EFF6FA&,&H00EFF6FA&,&H00161F2A&,&H00000000&,0,0,0,0,100,100,2,0,1,0,0,5,0,0,0,1
+Style: CtaSmall,Nunito Black,50,&H0060B8F0&,&H0060B8F0&,&H00161F2A&,&H00000000&,0,0,0,0,100,100,0,0,1,0,0,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.25,0:00:00.73,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}PAS{\r} BESOIN
+Dialogue: 1,0:00:00.73,0:00:01.07,Sub,,0,0,0,,PAS {\c&H0060B8F0&\fscx112\fscy112}BESOIN{\r}
+Dialogue: 1,0:00:01.07,0:00:01.31,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}DE{\r} {\c&H00BAD5A8&}DÉPENSER{\r}
+Dialogue: 1,0:00:01.31,0:00:01.67,Sub,,0,0,0,,DE {\c&H0060B8F0&\fscx112\fscy112}DÉPENSER{\r}
+Dialogue: 1,0:00:01.67,0:00:01.85,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}DE{\r} {\c&H00BAD5A8&}L'ARGENT{\r}
+Dialogue: 1,0:00:01.85,0:00:02.21,Sub,,0,0,0,,DE {\c&H0060B8F0&\fscx112\fscy112}L'ARGENT{\r}
+Dialogue: 1,0:00:02.21,0:00:02.41,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}POUR{\r} OCCUPER
+Dialogue: 1,0:00:02.41,0:00:02.81,Sub,,0,0,0,,POUR {\c&H0060B8F0&\fscx112\fscy112}OCCUPER{\r}
+Dialogue: 1,0:00:02.81,0:00:02.97,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}MES{\r} POULES !
+Dialogue: 1,0:00:02.97,0:00:03.53,Sub,,0,0,0,,MES {\c&H0060B8F0&\fscx112\fscy112}POULES !{\r}
+Dialogue: 1,0:00:03.53,0:00:03.59,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}AU{\r} LIEU D'ACHETER
+Dialogue: 1,0:00:03.59,0:00:03.69,Sub,,0,0,0,,AU {\c&H0060B8F0&\fscx112\fscy112}LIEU{\r} D'ACHETER
+Dialogue: 1,0:00:03.69,0:00:04.03,Sub,,0,0,0,,AU LIEU {\c&H0060B8F0&\fscx112\fscy112}D'ACHETER{\r}
+Dialogue: 1,0:00:04.03,0:00:04.73,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}SYSTÉMATIQUEMENT{\r}
+Dialogue: 1,0:00:04.73,0:00:04.91,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}DES{\r} ACCESSOIRES
+Dialogue: 1,0:00:04.91,0:00:05.53,Sub,,0,0,0,,DES {\c&H0060B8F0&\fscx112\fscy112}ACCESSOIRES{\r}
+Dialogue: 1,0:00:05.53,0:00:05.73,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}POUR{\r} OCCUPER
+Dialogue: 1,0:00:05.73,0:00:06.09,Sub,,0,0,0,,POUR {\c&H0060B8F0&\fscx112\fscy112}OCCUPER{\r}
+Dialogue: 1,0:00:06.09,0:00:06.27,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}MES{\r} POULES
+Dialogue: 1,0:00:06.27,0:00:06.75,Sub,,0,0,0,,MES {\c&H0060B8F0&\fscx112\fscy112}POULES{\r}
+Dialogue: 1,0:00:06.75,0:00:06.81,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}JE{\r} PEUX AUSSI
+Dialogue: 1,0:00:06.81,0:00:06.97,Sub,,0,0,0,,JE {\c&H0060B8F0&\fscx112\fscy112}PEUX{\r} AUSSI
+Dialogue: 1,0:00:06.97,0:00:07.25,Sub,,0,0,0,,JE PEUX {\c&H0060B8F0&\fscx112\fscy112}AUSSI{\r}
+Dialogue: 1,0:00:07.25,0:00:07.71,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}UTILISER{\r} DES
+Dialogue: 1,0:00:07.71,0:00:07.95,Sub,,0,0,0,,UTILISER {\c&H0060B8F0&\fscx112\fscy112}DES{\r}
+Dialogue: 1,0:00:07.95,0:00:08.21,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}FEUILLES{\r} {\c&H00BAD5A8&}MORTES{\r}
+Dialogue: 1,0:00:08.21,0:00:08.55,Sub,,0,0,0,,{\c&H00BAD5A8&}FEUILLES{\r} {\c&H0060B8F0&\fscx112\fscy112}MORTES{\r}
+Dialogue: 1,0:00:08.55,0:00:08.89,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}PROPRES{\r} ET SÈCHES
+Dialogue: 1,0:00:08.89,0:00:09.03,Sub,,0,0,0,,PROPRES {\c&H0060B8F0&\fscx112\fscy112}ET{\r} SÈCHES
+Dialogue: 1,0:00:09.03,0:00:09.27,Sub,,0,0,0,,PROPRES ET {\c&H0060B8F0&\fscx112\fscy112}SÈCHES{\r}
+Dialogue: 1,0:00:09.27,0:00:09.43,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}DE{\r} MON JARDIN
+Dialogue: 1,0:00:09.43,0:00:09.55,Sub,,0,0,0,,DE {\c&H0060B8F0&\fscx112\fscy112}MON{\r} JARDIN
+Dialogue: 1,0:00:09.55,0:00:10.35,Sub,,0,0,0,,DE MON {\c&H0060B8F0&\fscx112\fscy112}JARDIN{\r}
+Dialogue: 1,0:00:10.35,0:00:10.83,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}REGARDEZ{\r} COMME
+Dialogue: 1,0:00:10.83,0:00:10.97,Sub,,0,0,0,,REGARDEZ {\c&H0060B8F0&\fscx112\fscy112}COMME{\r}
+Dialogue: 1,0:00:10.97,0:00:11.15,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}ELLES{\r} AIMENT
+Dialogue: 1,0:00:11.15,0:00:11.33,Sub,,0,0,0,,ELLES {\c&H0060B8F0&\fscx112\fscy112}AIMENT{\r}
+Dialogue: 1,0:00:11.33,0:00:11.67,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}GRATTER{\r}
+Dialogue: 1,0:00:11.67,0:00:11.89,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}ET{\r} {\c&H00BAD5A8&}FOUILLER{\r} DEDANS
+Dialogue: 1,0:00:11.89,0:00:12.25,Sub,,0,0,0,,ET {\c&H0060B8F0&\fscx112\fscy112}FOUILLER{\r} DEDANS
+Dialogue: 1,0:00:12.25,0:00:12.93,Sub,,0,0,0,,ET {\c&H00BAD5A8&}FOUILLER{\r} {\c&H0060B8F0&\fscx112\fscy112}DEDANS{\r}
+Dialogue: 1,0:00:12.93,0:00:12.97,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}ET{\r} ÇA NE M'A
+Dialogue: 1,0:00:12.97,0:00:13.09,Sub,,0,0,0,,ET {\c&H0060B8F0&\fscx112\fscy112}ÇA{\r} NE M'A
+Dialogue: 1,0:00:13.09,0:00:13.19,Sub,,0,0,0,,ET ÇA {\c&H0060B8F0&\fscx112\fscy112}NE{\r} M'A
+Dialogue: 1,0:00:13.19,0:00:13.39,Sub,,0,0,0,,ET ÇA NE {\c&H0060B8F0&\fscx112\fscy112}M'A{\r}
+Dialogue: 1,0:00:13.39,0:00:13.77,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}RIEN{\r} {\c&H00BAD5A8&}COÛTÉ{\r}
+Dialogue: 1,0:00:13.77,0:00:14.64,Sub,,0,0,0,,{\c&H00BAD5A8&}RIEN{\r} {\c&H0060B8F0&\fscx112\fscy112}COÛTÉ{\r}
+Dialogue: 1,0:00:14.67,0:00:15.05,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}ABONNE-TOI{\r} POUR
+Dialogue: 1,0:00:15.05,0:00:15.23,Sub,,0,0,0,,{\c&H00BAD5A8&}ABONNE-TOI{\r} {\c&H0060B8F0&\fscx112\fscy112}POUR{\r}
+Dialogue: 1,0:00:15.23,0:00:15.55,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}DÉCOUVRIR{\r} MES
+Dialogue: 1,0:00:15.55,0:00:15.79,Sub,,0,0,0,,DÉCOUVRIR {\c&H0060B8F0&\fscx112\fscy112}MES{\r}
+Dialogue: 1,0:00:15.79,0:00:16.13,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}ASTUCES{\r} {\c&H00BAD5A8&}GRATUITES{\r}
+Dialogue: 1,0:00:16.13,0:00:16.51,Sub,,0,0,0,,ASTUCES {\c&H0060B8F0&\fscx112\fscy112}GRATUITES{\r}
+Dialogue: 1,0:00:16.51,0:00:16.59,Sub,,0,0,0,,{\fscx70\fscy70\t(0,90,\fscx100\fscy100)}{\c&H0060B8F0&\fscx112\fscy112}AU{\r} POULAILLER
+Dialogue: 1,0:00:16.59,0:00:17.33,Sub,,0,0,0,,AU {\c&H0060B8F0&\fscx112\fscy112}POULAILLER{\r}
+Dialogue: 2,0:00:00.25,0:00:20.00,Badge,,0,0,0,,{\an5\pos(540,250)\p1\bord0\shad0\c&H004A72D4&\fscx0\fscy0\t(0,180,\fscx115\fscy115)\t(180,300,\fscx100\fscy100)\t(1060,1180,\fscx118\fscy118)\t(1180,1320,\fscx100\fscy100)\t(3440,3560,\fscx118\fscy118)\t(3560,3700,\fscx100\fscy100)\t(4660,4780,\fscx118\fscy118)\t(4780,4920,\fscx100\fscy100)}m 62 0 l 378 0 b 412.1 0 440 27.9 440 62 l 440 62 b 440 96.1 412.1 124 378 124 l 62 124 b 27.9 124 0 96.1 0 62 l 0 62 b 0 27.9 27.9 0 62 0
+Dialogue: 3,0:00:00.25,0:00:20.00,Badge,,0,0,0,,{\an5\pos(540,252)\fscx0\fscy0\t(0,180,\fscx115\fscy115)\t(180,300,\fscx100\fscy100)\t(1060,1180,\fscx118\fscy118)\t(1180,1320,\fscx100\fscy100)\t(3440,3560,\fscx118\fscy118)\t(3560,3700,\fscx100\fscy100)\t(4660,4780,\fscx118\fscy118)\t(4780,4920,\fscx100\fscy100)}COÛT : {\c&H0060B8F0&}0 €
+Dialogue: 4,0:00:12.88,0:00:14.54,Big,,0,0,0,,{\an5\pos(540,860)\fscx0\fscy0\frz-12\t(0,160,\fscx125\fscy125\frz4)\t(160,320,\fscx100\fscy100\frz-3)\t(1480,1660,\fscx0\fscy0\alpha&HFF&)}0 €
+Dialogue: 4,0:00:13.00,0:00:14.54,BigLabel,,0,0,0,,{\an5\pos(540,1080)\alpha&HFF&\t(0,150,\alpha&H00&)}DÉPENSÉ
+Dialogue: 5,0:00:16.98,0:00:20.00,Badge,,0,0,0,,{\an5\pos(540,1360)\p1\bord0\shad0\c&H004A5F2C&\fscx0\fscy0\t(0,180,\fscx110\fscy110)\t(180,300,\fscx100\fscy100)\t(1100,1300,\fscx106\fscy106)\t(1300,1500,\fscx100\fscy100)}m 50 0 l 710 0 b 737.5 0 760 22.499999999999996 760 50 l 760 180 b 760 207.5 737.5 230 710 230 l 50 230 b 22.499999999999996 230 0 207.5 0 180 l 0 50 b 0 22.499999999999996 22.499999999999996 0 50 0
+Dialogue: 6,0:00:16.98,0:00:20.00,Cta,,0,0,0,,{\an5\pos(540,1325)\fscx0\fscy0\t(0,180,\fscx110\fscy110)\t(180,300,\fscx100\fscy100)\t(1100,1300,\fscx106\fscy106)\t(1300,1500,\fscx100\fscy100)}ABONNE-TOI
+Dialogue: 6,0:00:17.13,0:00:20.00,CtaSmall,,0,0,0,,{\an5\pos(540,1415)\alpha&HFF&\t(0,200,\alpha&H00&)}mes astuces gratuites au poulailler
